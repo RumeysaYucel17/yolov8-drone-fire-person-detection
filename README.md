@@ -100,6 +100,8 @@ yolov8-drone-fire-person-detection/
 | fire | %66.5 |
 | Genel Ortalama (All Classes) | %72.0 |
 
+> **Not:** İki tablodaki değerler farklı veri bölümlerinden ölçülmüştür ve ikisi de doğrudur. Üstteki deney tablosu, eğitim sonunda doğrulama (`val`, 175 görüntü) seti üzerinde raporlanan metrikleri gösterir. PR eğrisi değerleri ise modelin eğitimde hiç görmediği test (`test`, 35 görüntü) seti üzerinde yapılan bağımsız değerlendirmeden alınmıştır. Test setindeki skorun daha düşük olması beklenen bir durumdur ve modelin gerçek saha performansını daha gerçekçi yansıtır.
+
 ---
 
 ## Sınırlamalar ve Saha Zorlukları
