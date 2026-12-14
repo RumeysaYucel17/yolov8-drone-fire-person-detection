@@ -1,6 +1,6 @@
 # İHA/Drone Görüntülerinden Gerçek Zamanlı Yangın ve İnsan Tespiti
 
-Bu proje, İHA (Aptal/Otonom Dronlar) tarafından çekilen aerial (kuş bakışı) video akışları üzerinden derin öğrenme yöntemleri (YOLOv8) kullanılarak **yangın (`fire`)** ve **insan (`person`)** varlığını gerçek zamanlı tespit etmek amacıyla geliştirilmiştir.
+Bu proje, İHA (İnsansız Hava Aracı/Otonom Dronlar) tarafından çekilen aerial (kuş bakışı) video akışları üzerinden derin öğrenme yöntemleri (YOLOv8) kullanılarak **yangın (`fire`)** ve **insan (`person`)** varlığını gerçek zamanlı tespit etmek amacıyla geliştirilmiştir.
 
 ---
 
