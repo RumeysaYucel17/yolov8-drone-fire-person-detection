@@ -11,8 +11,9 @@ Bu proje, İHA (İnsansız Hava Aracı/Otonom Dronlar) tarafından çekilen aeri
 4. [Klasör Hiyerarşisi](#klasör-hiyerarşisi)
 5. [Kullanım ve Çalıştırma Rehberi](#kullanım-ve-çalıştırma-rehberi)
 6. [Deneysel Sonuçlar ve Metrikler](#deneysel-sonuçlar-ve-metrikler)
-7. [Sınırlamalar ve Saha Zorlukları](#sınırlamalar-ve-saha-zorlukları)
-8. [Gelecek Çalışmalar](#gelecek-çalışmalar)
+7. [Çıkarım Hızı (ONNX ve C++/Qt)](#çıkarım-hızı-onnx-ve-cqt)
+8. [Sınırlamalar ve Saha Zorlukları](#sınırlamalar-ve-saha-zorlukları)
+9. [Gelecek Çalışmalar](#gelecek-çalışmalar)
 
 ---
 
@@ -104,6 +105,30 @@ yolov8-drone-fire-person-detection/
 
 ---
 
+## Çıkarım Hızı (ONNX ve C++/Qt)
+
+"Gerçek zamanlı" iddiasını ölçmek için Deney 3 modeli (YOLOv8s) ONNX formatına çevrildi ve farklı çalışma ortamlarında aynı 35 test görüntüsü üzerinde hız ölçüldü (`benchmark.py`). Donanım: NVIDIA RTX 4060 Laptop GPU, prizde ve Windows *Performans* güç modunda, giriş 640×640.
+
+```bash
+python benchmark.py --weights runs/detect/Deney3_YOLOv8s_LR/weights/best.pt --images dataset/test/images --repeats 10
+```
+
+| Backend | Preprocess (ms) | Inference (ms) | Postprocess (ms) | End-to-end (ms) | p95 (ms) | FPS |
+|---|---|---|---|---|---|---|
+| PyTorch FP32 (CUDA) | 2.94 | 6.38 | 1.3 | 11.88 | 16.81 | **84.2** |
+| PyTorch FP16 (CUDA) | 2.87 | 6.41 | 1.34 | 11.99 | 16.97 | **83.4** |
+| PyTorch FP32 (CPU) | 2.55 | 115.42 | 0.64 | 119.66 | 136.5 | **8.4** |
+| ONNX Runtime (CPU) | 3.69 | 56.67 | 1.24 | 63.38 | 66.26 | **15.8** |
+| ONNX Runtime DirectML (GPU, inference only) | - | 5.59 | - | - | 5.99 | **178.9** |
+
+C++ tarafında aynı ONNX model, **Qt 6 masaüstü uygulamasında** ONNX Runtime DirectML ile çalıştırıldı: ön işleme + çıkarım + NMS dahil uçtan uca **~8 ms (122–135 FPS)**. Bu, Python/PyTorch hattından (11,9 ms, 84 FPS) yaklaşık 1,5 kat hızlıdır. CPU'da ONNX Runtime, PyTorch'a göre yaklaşık 1,9 kat hızlıdır (15,8 FPS ve 8,4 FPS).
+
+➡ Qt/C++ uygulaması: [uav-detection-qt](https://github.com/RumeysaYucel17/uav-detection-qt)
+
+> TensorRT dönüşümü betikte destekleniyor; ölçüm yapılan bilgisayarda TensorRT kurulu olmadığı için tabloda yer almıyor.
+
+---
+
 ## Sınırlamalar ve Saha Zorlukları
 
 - **Aşırı İrtifa ve Piksel Boyutu:** Drone irtifası 50 metre üzerine çıktığında dikey duran insan figürlerinin kapladığı alan 10x10 pikselin altına düşmekte ve yalancı negatif (False Negative) oranı artmaktadır.
@@ -116,5 +141,5 @@ yolov8-drone-fire-person-detection/
 ## Gelecek Çalışmalar
 
 - **Termal (IR) Kamera Entegrasyonu:** Duman arkasındaki canlıları ve ısı kaynaklarını tespit etmek için RGB ve Termal görüntülerin birleştirilmesi (Image Fusion).
-- **Edge AI Yayınlama:** Eğitilen modelin ONNX/TensorRT formatına dönüştürülerek NVIDIA Jetson Orin Nano gibi gömülü sistemlerde 60+ FPS hızda çalıştırılması.
+- **Edge AI Yayınlama:** ONNX'e dönüştürülen modelin TensorRT ile NVIDIA Jetson Orin Nano gibi gömülü sistemlerde çalıştırılması (masaüstü ONNX/C++ sürümü tamamlandı).
 - **Nesne Takibi (Object Tracking):** ByteTrack algoritması eklenerek tespit edilen insanların ve yangın yayılımının anlık alan takibinin yapılması.

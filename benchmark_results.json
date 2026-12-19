@@ -1,0 +1,59 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "images": 35,
+  "imgsz": 640,
+  "backends": {
+    "PyTorch FP32 (CUDA)": {
+      "runs": 350,
+      "preprocess_ms": 2.94,
+      "inference_ms": 6.38,
+      "postprocess_ms": 1.3,
+      "end_to_end_ms": 11.88,
+      "p95_ms": 16.81,
+      "fps": 84.2,
+      "inference_fps": 156.8
+    },
+    "PyTorch FP16 (CUDA)": {
+      "runs": 350,
+      "preprocess_ms": 2.87,
+      "inference_ms": 6.41,
+      "postprocess_ms": 1.34,
+      "end_to_end_ms": 11.99,
+      "p95_ms": 16.97,
+      "fps": 83.4,
+      "inference_fps": 155.9
+    },
+    "PyTorch FP32 (CPU)": {
+      "runs": 70,
+      "preprocess_ms": 2.55,
+      "inference_ms": 115.42,
+      "postprocess_ms": 0.64,
+      "end_to_end_ms": 119.66,
+      "p95_ms": 136.5,
+      "fps": 8.4,
+      "inference_fps": 8.7
+    },
+    "ONNX Runtime (CPU)": {
+      "runs": 70,
+      "preprocess_ms": 3.69,
+      "inference_ms": 56.67,
+      "postprocess_ms": 1.24,
+      "end_to_end_ms": 63.38,
+      "p95_ms": 66.26,
+      "fps": 15.8,
+      "inference_fps": 17.6
+    },
+    "ONNX Runtime DirectML (GPU, inference only)": {
+      "runs": 300,
+      "preprocess_ms": "-",
+      "inference_ms": 5.59,
+      "postprocess_ms": "-",
+      "end_to_end_ms": "-",
+      "p95_ms": 5.99,
+      "fps": 178.9,
+      "inference_fps": 178.9
+    }
+  },
+  "tensorrt_error": "No module named 'tensorrt'"
+}
