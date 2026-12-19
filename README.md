@@ -2,6 +2,8 @@
 
 Bu proje, İHA (İnsansız Hava Aracı/Otonom Dronlar) tarafından çekilen aerial (kuş bakışı) video akışları üzerinden derin öğrenme yöntemleri (YOLOv8) kullanılarak **yangın (`fire`)** ve **insan (`person`)** varlığını gerçek zamanlı tespit etmek amacıyla geliştirilmiştir.
 
+> 💻 Modelin gerçek zamanlı C++/Qt masaüstü uygulaması (ONNX Runtime, ~8 ms/kare): [uav-detection-qt](https://github.com/RumeysaYucel17/uav-detection-qt)
+
 ---
 
 ## İçindekiler
